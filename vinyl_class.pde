@@ -19,8 +19,10 @@ class Vinyl
   color genreColour;
   
   float scale = 1;
+  
+  float outerWeight;
 
-  Vinyl(String d, int m, int s, int art, int alb, String g)
+  Vinyl(String d, int m, int s, int art, int alb, String g, int md)
   {
     date = d;
     minutes = m;
@@ -28,6 +30,7 @@ class Vinyl
     artists = art;
     albums = alb;
     genre = g;
+    mood = md;
 
     x = 100;
     y = 100;
@@ -51,6 +54,7 @@ class Vinyl
     streamArcLength = map(streams, 0, 50, 0, HALF_PI * 1.5);
     artistArcLength = map(artists, 0, 20, 0, HALF_PI * 1.5);
     albumArcLength = map(albums, 0, 20, 0, HALF_PI * 1.5);
+    outerWeight = map(mood, 1, 3, 1, 6);
 
     //mapping the colour
     if (genre.equals("alternative")) {
@@ -58,7 +62,7 @@ class Vinyl
     } else if (genre.equals("hyperpop")) {
       genreColour = color(#ffd6a5);
     } else if (genre.equals("pop")) {
-      genreColour = color(#fdffb6);
+      genreColour = color(#FAFC7F);
     } else if (genre.equals("rock")) {
       genreColour = color(#caffbf);
     } else if (genre.equals("indie rock")) {
@@ -77,10 +81,13 @@ class Vinyl
     translate(x, y);
     scale(scale);
     rotate(angle);
-
-    noStroke();
+    
+    stroke(genreColour);
+    strokeWeight(outerWeight);
     fill(colour1);
     circle(0, 0, diameter1);
+    
+    strokeWeight(1);
 
     noStroke();
     fill(genreColour);
@@ -101,8 +108,13 @@ class Vinyl
     arc(0, 0, arcDiameter6, arcDiameter6, 0, streamArcLength);
 
     angle += rotationSpeed;
-
+   
     popMatrix();
+    
+    fill(0, 0, 0);
+    textAlign(CENTER, TOP);
+    textSize(12);
+    text(date, x, y + (diameter1 / 2) + 12);
   }
   
   void setSize(float newSize) {

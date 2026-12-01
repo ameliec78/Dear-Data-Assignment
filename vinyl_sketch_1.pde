@@ -19,7 +19,7 @@ void setup()
   vinyls = new Vinyl[table.getRowCount()]; 
   
   // calculate how many pages there will be based on how many data entries there are
-  totalPages = ceil(vinyls.length / vinylsPerPage);
+  totalPages = ceil((float) vinyls.length / vinylsPerPage);
   
   // adding a border around the edge of the screen
   float topMargin = 40;
@@ -49,9 +49,10 @@ void setup()
     int artists = row.getInt("Artists");
     int albums = row.getInt("Albums");
     String genre = row.getString("Genre");
+    int mood = row.getInt("Mood");
 
     // creates a new Vinyl object
-    vinyls[i] = new Vinyl(date, minutes, streams, artists, albums, genre);
+    vinyls[i] = new Vinyl(date, minutes, streams, artists, albums, genre, mood);
     vinyls[i].setSize(vinylSize);
     
     int indexOnPage = i % vinylsPerPage;
@@ -82,6 +83,8 @@ void drawNavigation() {
   fill(#171717);
   noStroke();
   
+  textAlign(CENTER, CENTER);
+  textSize(15);
   text((currentPage + 1) + " / " + totalPages, width / 2, buttonY);
   
   if (currentPage > 0) {
