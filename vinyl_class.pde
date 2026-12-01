@@ -54,14 +54,20 @@ class Vinyl
 
     //mapping the colour
     if (genre.equals("alternative")) {
-      genreColour = color(#9fc4c0);
+      genreColour = color(#ffadad);
     } else if (genre.equals("hyperpop")) {
-      genreColour = color(#d79a9f);
+      genreColour = color(#ffd6a5);
     } else if (genre.equals("pop")) {
-      genreColour = color(#dba623);
+      genreColour = color(#fdffb6);
     } else if (genre.equals("rock")) {
-      genreColour = color(#9c94b5);
-    } 
+      genreColour = color(#caffbf);
+    } else if (genre.equals("indie rock")) {
+      genreColour = color(#9bf6ff);
+    } else if (genre.equals("jazz rap")) {
+      genreColour = color(#a0c4ff);
+    } else if (genre.equals("alternative metal")) {
+      genreColour = color(#bdb2ff);
+    }
   }
 
   void draw()
@@ -81,7 +87,7 @@ class Vinyl
     circle(0, 0, diameter2);
 
     noStroke();
-    fill(254, 244, 232);
+    fill(#f2e9e4);
     circle(0, 0, diameter3);
 
     stroke(#D8D8D8, 80);

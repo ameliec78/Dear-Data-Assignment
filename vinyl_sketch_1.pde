@@ -1,29 +1,44 @@
 Vinyl[] vinyls;
-int cols, rows;
+
+int cols = 5;
+int rows = 3;
+int vinylsPerPage = cols * rows;
+int currentPage = 0;
+int totalPages;
+
 float xSpacing, ySpacing;
+
+// arrow buttons
+float prevX, nextX, buttonY;
 
 void setup()
 {
-  size(1400, 900);
+  size(1200, 800);
   
   Table table = loadTable("music-statistics.csv", "header");
   vinyls = new Vinyl[table.getRowCount()]; 
   
-  // adding a border around the edge of the screen
-  float margin = 40;
-  float usableWidth = width - (margin * 2);
-  float usableHeight = height - (margin * 2);
+  // calculate how many pages there will be based on how many data entries there are
+  totalPages = ceil(vinyls.length / vinylsPerPage);
   
-  // using wide aspect ratio to make it so there are more columns than rows
-  float aspect = usableWidth / usableHeight;
-  cols = ceil(sqrt(vinyls.length * aspect));
-  rows = ceil(vinyls.length / cols);
-   
+  // adding a border around the edge of the screen
+  float topMargin = 40;
+  float sideMargin = 60;
+  float bottomMargin = 100;
+  
+  float usableWidth = width - (sideMargin * 2);
+  float usableHeight = height - topMargin - bottomMargin;
+    
   // cell spacing within the margins just created
   xSpacing = usableWidth / cols;
   ySpacing = usableHeight / rows;
   
-  float vinylSize = min(xSpacing, ySpacing) * 0.8;
+  float vinylSize = min(xSpacing, ySpacing) * 0.65;
+  
+  // position the buttons at the bottom center
+  buttonY = height - 45;
+  prevX = width / 2 - 80;
+  nextX = width / 2 + 80;
   
   // gets the data from each header in the .csv file
   for (int i = 0; i < vinyls.length; i++) {
@@ -37,24 +52,55 @@ void setup()
 
     // creates a new Vinyl object
     vinyls[i] = new Vinyl(date, minutes, streams, artists, albums, genre);
-    
-    // putting the vinyls into rows and columns
-    int col = i % cols;
-    int rowNum = i / cols;
-    
     vinyls[i].setSize(vinylSize);
-
-    vinyls[i].x = (col * xSpacing) + (xSpacing / 2);
-    vinyls[i].y = (rowNum * ySpacing) + (ySpacing / 2);
+    
+    int indexOnPage = i % vinylsPerPage;
+    int col = indexOnPage % cols;
+    int rowNum = indexOnPage / cols;
+    
+    vinyls[i].x = sideMargin + (col * xSpacing) + (xSpacing / 2);
+    vinyls[i].y = topMargin + (rowNum * ySpacing) + (ySpacing / 2);
   }
 }
 
 void draw()
 {
-  background(254, 244, 232);
+  background(#f0efeb);
+  
+  int startIndex = currentPage * vinylsPerPage;
+  int endIndex = min(startIndex + vinylsPerPage, vinyls.length);
 
-  for (int i = 0; i < vinyls.length; i++) {
+  for (int i = startIndex; i < endIndex; i++) {
     vinyls[i].draw();
   }
+  
+  drawNavigation();
+}
 
+void drawNavigation() {
+  pushStyle();
+  fill(#171717);
+  noStroke();
+  
+  text((currentPage + 1) + " / " + totalPages, width / 2, buttonY);
+  
+  if (currentPage > 0) {
+    triangle(prevX - 10, buttonY, prevX + 10, buttonY - 12, prevX + 10, buttonY + 12);
+  }
+  
+  if (currentPage < totalPages - 1) {
+    triangle(nextX + 10, buttonY, nextX - 10, buttonY - 12, nextX - 10, buttonY + 12);
+  }
+  popStyle();
+}
+
+void mousePressed() {
+  
+  if (currentPage > 0 && dist(mouseX, mouseY, prevX, buttonY) < 25) {
+    currentPage --;
+  }
+  
+  else if (currentPage < totalPages - 1 && dist(mouseX, mouseY, nextX, buttonY) < 25) {
+    currentPage++;
+  }
 }
